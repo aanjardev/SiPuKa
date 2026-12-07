@@ -18,4 +18,11 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_about_page_works_without_catalog_settings(): void
+    {
+        $this->assertDatabaseCount('catalog_settings', 0);
+
+        $this->get('/about')->assertOk()->assertSee('PusatKamera.id');
+    }
 }

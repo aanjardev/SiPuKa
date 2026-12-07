@@ -177,7 +177,7 @@
             <div class="row align-items-center justify-content-center text-center">
                 <div class="col-lg-10 col-xl-8" data-aos="fade-up">
                     <h1 class="hero-title">
-                        {{ $cat_setting->nama_website}}
+                        {{ $cat_setting->nama_website ?? 'PusatKamera.id' }}
                     </h1>
                     <p class="hero-description">
                         {{ $cat_setting?->about_description ?? $cat_setting?->description ?? 'Kami adalah destinasi terpercaya untuk semua kebutuhan fotografi Anda. Dengan pengalaman lebih dari 10 tahun, kami menyediakan peralatan berkualitas dan layanan profesional untuk membantu mewujudkan visi kreatif Anda.' }}
@@ -210,7 +210,7 @@
                                 <div class="col-lg-7">
                                     <div class="card-body">
                                         <h3 class="h4">Reputasi Terpercaya</h3>
-                                        <p class="text-muted">{{ $cat_setting->nama_website}} telah menjadi komunitas penggemar kamera, menawarkan keaslian dan akurasi dalam setiap produk dan layanan.</p>
+                                        <p class="text-muted">{{ $cat_setting->nama_website ?? 'PusatKamera.id' }} telah menjadi komunitas penggemar kamera, menawarkan keaslian dan akurasi dalam setiap produk dan layanan.</p>
                                     </div>
                                 </div>
                             </div>
