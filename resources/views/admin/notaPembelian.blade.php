@@ -373,6 +373,10 @@
                 <span class="info-value">{{ $pembelian->customer->nama ?? '-' }}</span>
             </div>
             <div class="info-row">
+                <span class="info-label">NIK</span>
+                <span class="info-value">{{ filled($pembelian->customer->identitas ?? null) ? $pembelian->customer->identitas : '-' }}</span>
+            </div>
+            <div class="info-row">
                 <span class="info-label">Telp</span>
                 <span class="info-value">{{ $pembelian->customer->no_telp ?? '-' }}</span>
             </div>

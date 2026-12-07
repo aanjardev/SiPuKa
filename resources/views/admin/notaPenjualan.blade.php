@@ -348,6 +348,10 @@
                 <span class="info-value">{{ $penjualan->customer->nama ?? '-' }}</span>
             </div>
             <div class="info-row">
+                <span class="info-label">NIK</span>
+                <span class="info-value">{{ filled($penjualan->customer->identitas ?? null) ? $penjualan->customer->identitas : '-' }}</span>
+            </div>
+            <div class="info-row">
                 <span class="info-label">Telp</span>
                 <span class="info-value">{{ $penjualan->customer->no_telp ?? '-' }}</span>
             </div>
