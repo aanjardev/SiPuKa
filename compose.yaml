@@ -1,0 +1,46 @@
+name: sipuka
+
+x-app: &app
+  image: sipuka-local-php:8.3
+  build:
+    context: docker
+  user: "${LOCAL_UID:?Isi LOCAL_UID di .env}:${LOCAL_GID:?Isi LOCAL_GID di .env}"
+  working_dir: /var/www/html
+  volumes:
+    - .:/var/www/html
+  environment:
+    COMPOSER_HOME: /tmp/composer
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  web:
+    <<: *app
+    command: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  queue:
+    <<: *app
+    command: php artisan queue:work --tries=3 --timeout=300 --sleep=3
+    stop_grace_period: 310s
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:?Isi DB_DATABASE di .env}
+      MYSQL_USER: ${DB_USERNAME:?Isi DB_USERNAME di .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Isi DB_PASSWORD di .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Isi MYSQL_ROOT_PASSWORD di .env}
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u$$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  mysql:

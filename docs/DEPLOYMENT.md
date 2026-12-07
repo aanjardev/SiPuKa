@@ -1,5 +1,45 @@
 # Deployment
 
+## Menjalankan lokal dengan Docker
+
+Gunakan PHP 8.3 dan MySQL 8 melalui `compose.yaml`. Web hanya diakses dari
+komputer lokal pada `http://localhost:8001`; database memakai volume
+`sipuka_mysql` tersendiri tanpa membuka port MySQL host.
+
+Siapkan `.env` dari `.env.example` hanya jika belum ada. Isi `APP_URL=http://localhost:8001`,
+`DB_HOST=db`, `DB_DATABASE=dk_pemweb`, `DB_USERNAME=sipuka`, serta password kuat
+dan berbeda untuk `DB_PASSWORD` dan `MYSQL_ROOT_PASSWORD`. Isi `LOCAL_UID` dan
+`LOCAL_GID` dengan hasil `id -u` dan `id -g`. Pertahankan `APP_ENV=local` dan
+`QUEUE_CONNECTION=database`. Untuk email lokal gunakan `MAIL_MAILER=log`.
+
+```bash
+docker compose build web
+docker compose up -d db --wait
+docker compose run --rm web composer install --no-interaction
+# Hanya bila APP_KEY masih kosong:
+docker compose run --rm web php artisan key:generate
+docker compose run --rm web php artisan optimize:clear
+docker compose run --rm web php artisan storage:link
+# Pastikan target database lokal benar; backup bila sudah berisi data.
+docker compose run --rm web php artisan migrate
+npm ci
+npm run build
+docker compose up -d web queue
+curl --fail http://localhost:8001/ -o /dev/null
+```
+
+Jalankan perintah Docker dari terminal host. Jika terminal VS Code memakai
+Flatpak, tambahkan `flatpak-spawn --host` sebelum `docker` atau `npm`.
+Database baru tidak berisi akun admin atau data toko. Jangan menjalankan seeder
+snapshot untuk mengisi instalasi lokal secara otomatis.
+
+Lihat log dengan `docker compose logs --tail=50 web queue`. Hentikan dengan
+`docker compose stop`, lalu mulai lagi dengan `docker compose up -d`.
+`docker compose down` mempertahankan database; **jangan tambahkan `-v`** kecuali
+memang hendak menghapus volume database lokal. Password MySQL pada `.env` hanya
+dipakai untuk inisialisasi volume baru; mengubahnya tidak mengubah akun pada
+database yang sudah dibuat.
+
 ## Sebelum deployment
 
 1. Buat backup database penuh dan pastikan file backup dapat dibaca.
