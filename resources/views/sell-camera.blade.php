@@ -2,7 +2,7 @@
 @section('title', 'Jual Kamera | PusatKamera.id')
 @section('meta_description', 'Panduan menjual kamera bekas ke PusatKamera. Pelajari alurnya dan tawarkan kameramu melalui WhatsApp.')
 @push('styles')
-<link rel="stylesheet" href="{{ \App\Helpers\CssAssetHelper::css('css/legacy/sell-camera.css') }}?v=1">
+<link rel="stylesheet" href="{{ \App\Helpers\CssAssetHelper::css('css/legacy/sell-camera.css') }}?v=3">
 @endpush
 @section('content')
 <main class="sell-camera-page">
@@ -11,6 +11,34 @@
             <h1>JUAL KAMERA</h1>
             <p>Ingin jual kamera? Ikuti panduannya, lalu hubungi tim kami.</p>
         </header>
+        <section class="sell-camera-requirements" aria-labelledby="sell-camera-requirements-title">
+            <h2 id="sell-camera-requirements-title">Kelengkapan Penjualan</h2>
+            <div class="sell-camera-requirements-list">
+                <div class="sell-camera-requirements-choice" role="group" aria-labelledby="sell-camera-choice-label">
+                    <p class="sell-camera-requirements-label" id="sell-camera-choice-label">Kelengkapan Kamera</p>
+                    <div class="sell-camera-requirements-options">
+                        <div class="sell-camera-requirement">
+                            <i class="bi bi-box-seam" aria-hidden="true"></i>
+                            <h3>Box kamera</h3>
+                        </div>
+                        <span class="sell-camera-requirements-or">dan/atau</span>
+                        <div class="sell-camera-requirement">
+                            <i class="bi bi-receipt" aria-hidden="true"></i>
+                            <h3>Nota pembelian</h3>
+                        </div>
+                    </div>
+                </div>
+                <span class="sell-camera-requirements-plus"><span aria-hidden="true">+</span><span class="visually-hidden">dan</span></span>
+                <div class="sell-camera-requirements-identity">
+                    <p class="sell-camera-requirements-label">Lengkapi dengan</p>
+                    <div class="sell-camera-requirement">
+                        <i class="bi bi-person-vcard" aria-hidden="true"></i>
+                        <h3>Identitas diri</h3>
+                        <p>KTP, SIM, paspor, atau lainnya</p>
+                    </div>
+                </div>
+            </div>
+        </section>
         <div class="sell-camera-posters">
             @forelse($posters as $poster)
                 <button type="button" class="sell-camera-poster" data-original="{{ $poster->original_url }}" data-poster-alt="{{ $poster->alt_text ?: 'Panduan jual kamera — bagian '.$loop->iteration }}" aria-haspopup="dialog" aria-controls="poster-dialog" aria-label="Perbesar {{ $poster->alt_text ?: 'Panduan jual kamera — bagian '.$loop->iteration }}">

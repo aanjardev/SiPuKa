@@ -67,6 +67,17 @@ class SellCameraPosterTest extends TestCase
         $this->get('/')->assertOk()->assertSee(route('sell-camera'));
     }
 
+    public function test_public_requirements_show_document_alternatives_and_identity(): void
+    {
+        $this->get('/jual-kamera')
+            ->assertOk()
+            ->assertSeeInOrder(['Kelengkapan Penjualan', 'Kelengkapan Kamera', 'Box kamera', 'dan/atau', 'Nota pembelian', 'Lengkapi dengan', 'Identitas diri', 'KTP, SIM, paspor, atau lainnya'])
+            ->assertDontSee('Siapkan ini dulu')
+            ->assertDontSee('Pilih salah satu')
+            ->assertDontSee('S atau M')
+            ->assertDontSee('centang salah satu');
+    }
+
     public function test_batch_upload_preserves_originals_and_prevents_duplicate_submit(): void
     {
         $this->actingAs($this->admin());
