@@ -504,7 +504,10 @@
     {{-- KETENTUAN --}}
     <div class="section-title" style="margin-top: 20px;">Catatan &amp; Ketentuan</div>
     <ul class="terms-list">
-        <li>Pembelian yang sudah disepakati (DEAL) tidak dapat dibatalkan atau ditukar kembali.</li>
+        <li>Dengan ini PENJUAL dengan sadar mengaku barang yang terlampir sebagai miliknya dan secara sadar telah menjual unit dengan sukarela tanpa paksaan.</li>
+        <li>Dengan ini PEMILIK bertanggung jawab penuh bahwasanya barang yang dijual merupakan MILIK PRIBADI bukan barang curian atau tindakan kriminal lainnya.</li>
+        <li>Dengan ini PEMILIK sadar secara hukum bahwasanya akan bertanggung jawab apabila ada masalah hukum dikemudian hari dengan unit terlampir.</li>
+        <li>Pembelian yang sudah disepakati (DEAL) tidak dapat dibatalkan atau ditukar Kembali.</li>
         <li>Kondisi unit dan serial number yang tertera pada nota ini adalah hasil pengecekan oleh petugas dan telah disetujui oleh Pembeli.</li>
         <li>Nota ini berlaku sebagai bukti transaksi jual beli.</li>
     </ul>
