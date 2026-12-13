@@ -15,6 +15,7 @@
             font-size: 12px;
             color: #2d2d2d;
             line-height: 1.5;
+            text-align: justify;
             background: #fff;
             margin: 0;
             padding: 0;
